@@ -46,7 +46,8 @@ app.use((req, res, next) => {
 
 // Routes (we'll add these as we build each feature)
 app.use("/api/auth", require("./routes/authRoutes"));
-
+app.use("/api/quiz", require("./routes/quizRoutes"));       
+app.use("/api/progress", require("./routes/progressRoutes"));
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({ status: "OK", message: "SkillPath API is running" });
