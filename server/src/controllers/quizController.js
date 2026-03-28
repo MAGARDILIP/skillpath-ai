@@ -182,4 +182,18 @@ const submitQuiz = async (req, res, next) => {
   }
 };
 
-module.exports = { createQuiz, getAllQuizzes, getQuizById, submitQuiz };
+// @route   GET /api/quiz/my
+const getMyQuizzes = async (req, res, next) => {
+  try {
+    const quizzes = await Quiz.find({ createdBy: req.user._id })
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json(
+      new ApiResponse(200, { quizzes }, "Your quizzes fetched")
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { createQuiz, getAllQuizzes, getQuizById, submitQuiz, getMyQuizzes };
