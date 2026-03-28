@@ -58,6 +58,8 @@ app.use((err, req, res, next) => {
   next(err);
 });
 
+app.use("/api/roadmap", require("./routes/roadmapRoutes"));
+
 // Global error handler — must be last
 app.use(errorHandler);
 
