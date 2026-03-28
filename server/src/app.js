@@ -9,6 +9,8 @@ const rateLimit = require("express-rate-limit");
 const connectDB = require("./config/db");
 const errorHandler = require("./middlewares/errorHandler");
 
+const { defaultLimiter, aiLimiter, authLimiter } = require("./middlewares/rateLimiter");
+
 const app = express();
 
 // Connect database
@@ -23,7 +25,16 @@ const limiter = rateLimit({
   max: 100,
   message: "Too many requests from this IP, please try again after 15 minutes",
 });
-app.use("/api", limiter);
+
+
+
+app.use("/api",          defaultLimiter);
+app.use("/api/ai",       aiLimiter);
+app.use("/api/auth",     require("./routes/authRoutes"));
+app.use("/api/quiz",     require("./routes/quizRoutes"));
+app.use("/api/progress", require("./routes/progressRoutes"));
+app.use("/api/roadmap",  require("./routes/roadmapRoutes"));
+app.use("/api/ai",       require("./routes/aiRoutes"));
 
 // Core middleware
 app.use(cors({
@@ -59,6 +70,8 @@ app.use((err, req, res, next) => {
 });
 
 app.use("/api/roadmap", require("./routes/roadmapRoutes"));
+
+app.use("/api/ai", require("./routes/aiRoutes"));
 
 // Global error handler — must be last
 app.use(errorHandler);

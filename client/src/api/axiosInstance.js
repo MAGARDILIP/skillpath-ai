@@ -3,8 +3,8 @@ import { store } from "../store/store";
 import { setCredentials, logout } from "../store/slices/authSlice";
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:5000/api",
-  withCredentials: true, // sends httpOnly cookie automatically
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  withCredentials: true,
 });
 
 // Attach access token to every request

@@ -1,13 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, BookOpen, Map, LogOut, User } from "lucide-react";
 import useAuth from "../../hooks/useAuth";
 import ThemeToggle from "./ThemeToggle";
 import Button from "./Button";
+import {
+  LayoutDashboard, BookOpen,
+  Map, LogOut, User, Sparkles,
+} from "lucide-react";
 
 const NAV_LINKS = [
-  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/quizzes",   label: "Quizzes",   icon: BookOpen         },
-  { path: "/roadmap",   label: "Roadmap",   icon: Map              },
+  { path: "/dashboard",  label: "Dashboard",  icon: LayoutDashboard },
+  { path: "/quizzes",    label: "Quizzes",     icon: BookOpen        },
+  { path: "/roadmap",    label: "Roadmap",     icon: Map             },
+  { path: "/ai-studio",  label: "AI Studio",   icon: Sparkles        },
 ];
 
 const Navbar = () => {

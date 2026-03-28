@@ -7,6 +7,8 @@ import QuizAttempt  from "./pages/QuizAttempt";
 import CreateQuiz   from "./pages/CreateQuiz";
 import Roadmap      from "./pages/Roadmap";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import AiStudio from "./pages/AiStudio";
+
 
 const Protected = ({ children }) => <ProtectedRoute>{children}</ProtectedRoute>;
 
@@ -20,6 +22,7 @@ const App = () => (
     <Route path="/quizzes/create" element={<Protected><CreateQuiz /></Protected>} />
     <Route path="/quizzes/:id"    element={<Protected><QuizAttempt /></Protected>} />
     <Route path="/roadmap"        element={<Protected><Roadmap /></Protected>} />
+    <Route path="/ai-studio" element={<Protected><AiStudio /></Protected>} />
   </Routes>
 );
 
